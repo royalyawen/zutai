@@ -1,0 +1,4 @@
+﻿name,start,end,duration_h,production_start,production_end,production_duration_h,max_temp_core_C,avg_fuel_1203,avg_kiln_speed_1201,preheat_level,preheat_label,preheat_coverage,feed_total_raw,feed_total_1103,feed_total_1305,feed_total_method,production_feed_total_raw,feed_on_ratio,complete,start_index,end_index,production_start_index,production_end_index
+完整过程 1,2026-03-12 16:40,2026-03-17 06:40,110.08,2026-03-13 07:30,2026-03-16 12:20,76.92,596.67,50.39,11.57,3,3级预热,0.99,26398.0,26398.0,25596.0,1103累计流量正向差,26398.0,0.53,True,2504,3824,2682,3604
+完整过程 2,2026-03-17 15:45,2026-03-21 08:05,88.42,2026-03-17 23:25,2026-03-20 17:40,66.33,631.4,52.86,11.09,3,3级预热,1.0,24422.0,24422.0,24766.0,1103累计流量正向差,24422.0,0.61,True,3933,4993,4025,4820
+完整过程 3,2026-03-21 16:10,2026-03-26 11:40,115.58,2026-03-21 23:00,2026-03-25 09:35,82.67,705.2,47.49,11.03,3,3级预热,1.0,31686.0,31686.0,28197.0,1103累计流量正向差,31686.0,0.61,True,5090,6476,5172,6163

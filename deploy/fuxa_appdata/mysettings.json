@@ -1,0 +1,39 @@
+{
+  "language": "zh-cn",
+  "hideEditorOnboarding": true,
+  "editorSectionMessages": {
+    "hideDevicePluginsNotice": true,
+    "hideArMarkersNotice": false
+  },
+  "uiPort": 1881,
+  "secureEnabled": true,
+  "secretCode": "CHANGE_ME_STRONG_RANDOM_SECRET",
+  "tokenExpiresIn": "1d",
+  "broadcastAll": false,
+  "lazyViewLoading": false,
+  "smtp": {
+    "mailsender": ""
+  },
+  "daqstore": {
+    "type": "none",
+    "url": "",
+    "tableName": "",
+    "configurationString": "",
+    "organization": "",
+    "credentials": {
+      "token": ""
+    },
+    "bucket": "",
+    "retention": "none"
+  },
+  "alarms": {
+    "retention": "year1"
+  },
+  "logs": {
+    "retention": "none"
+  },
+  "logFull": false,
+  "nodeRedEnabled": true,
+  "nodeRedAuthMode": "secure",
+  "swaggerEnabled": false
+}

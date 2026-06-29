@@ -1,0 +1,502 @@
+[
+  {
+    "id": "tab_lishishu_replay",
+    "type": "tab",
+    "label": "锂辉石FUXA历史回放",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "mqtt_broker_local",
+    "type": "mqtt-broker",
+    "name": "Local Mosquitto",
+    "broker": "host.docker.internal",
+    "port": "1883",
+    "clientid": "node-red-lishishu-replay",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": ""
+  },
+  {
+    "id": "inj_config",
+    "type": "inject",
+    "z": "tab_lishishu_replay",
+    "name": "初始化映射",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "0.2",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 40,
+    "wires": [
+      [
+        "fn_config"
+      ]
+    ]
+  },
+  {
+    "id": "fn_config",
+    "type": "function",
+    "z": "tab_lishishu_replay",
+    "name": "加载统一tag映射",
+    "func": "global.set('historyMapping', [{\"fuxa_tag_id\":\"t_02d677c9-0f564cb7\",\"fuxa_name\":\"记录时间\",\"mqtt_topic\":\"fuxa/history/record_time\",\"csv_field\":\"timestamp\",\"unified_tag\":\"PV.Record.Time\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_2d90940e-55d60813\",\"fuxa_name\":\"阶段\",\"mqtt_topic\":\"fuxa/history/stage\",\"csv_field\":\"stage\",\"unified_tag\":\"PV.Stage.Code\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_7d875454-a8d138ef\",\"fuxa_name\":\"1103流量反馈\",\"mqtt_topic\":\"fuxa/history/1103_feed_flow\",\"csv_field\":\"feed_1103\",\"unified_tag\":\"PV.1103.FeedFlow\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_166ba455-0aecab93\",\"fuxa_name\":\"1103累计流量\",\"mqtt_topic\":\"fuxa/history/1103_feed_total\",\"csv_field\":\"feed_1103_total\",\"unified_tag\":\"PV.1103.FeedTotal\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_df202eff-ab08eab3\",\"fuxa_name\":\"1305流量反馈\",\"mqtt_topic\":\"fuxa/history/1305_feed_flow\",\"csv_field\":\"feed_1305\",\"unified_tag\":\"PV.1305.FeedFlow.Ref\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_2218305c-306a704c\",\"fuxa_name\":\"UX-1201_FA窑速\",\"mqtt_topic\":\"fuxa/history/1201_kiln_speed\",\"csv_field\":\"kiln_speed_1201\",\"unified_tag\":\"PV.1201.KilnSpeed\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_143156d8-3e0aa925\",\"fuxa_name\":\"UX-1201-VSD\",\"mqtt_topic\":\"fuxa/history/1201_vsd\",\"csv_field\":\"vsd_1201\",\"unified_tag\":\"PV.1201.VSD\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_23158b82-cb7d4c5a\",\"fuxa_name\":\"1203燃气流量反馈\",\"mqtt_topic\":\"fuxa/history/1203_gas_flow\",\"csv_field\":\"fuel_1203\",\"unified_tag\":\"PV.1203.FuelFlow\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_d20b6337-873546cb\",\"fuxa_name\":\"1203燃气压力反馈\",\"mqtt_topic\":\"fuxa/history/1203_gas_press\",\"csv_field\":\"fuel_pressure_1203\",\"unified_tag\":\"PV.1203.FuelPressure\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_236feebe-a91a4b0d\",\"fuxa_name\":\"1203一次风机流量\",\"mqtt_topic\":\"fuxa/history/1203_fan_flow\",\"csv_field\":\"air_1203\",\"unified_tag\":\"PV.1203.AirFlow\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_239d0a80-3b814feb\",\"fuxa_name\":\"1203一次风机压力\",\"mqtt_topic\":\"fuxa/history/1203_fan_press\",\"csv_field\":\"air_pressure_1203\",\"unified_tag\":\"PV.1203.AirPressure\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_678f571e-d7a3427c\",\"fuxa_name\":\"1203风机频率反馈\",\"mqtt_topic\":\"fuxa/history/1203_fan_freq\",\"csv_field\":\"air_freq_1203\",\"unified_tag\":\"PV.1203.AirFreq\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_ad0e08f9-ba309984\",\"fuxa_name\":\"O2含量\",\"mqtt_topic\":\"fuxa/history/o2_pct\",\"csv_field\":\"o2_pct\",\"unified_tag\":\"PV.Gas.O2\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_78268e64-4208ae67\",\"fuxa_name\":\"CO含量\",\"mqtt_topic\":\"fuxa/history/co\",\"csv_field\":\"co\",\"unified_tag\":\"PV.Gas.CO\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_d56410ed-6bf6c133\",\"fuxa_name\":\"NO含量\",\"mqtt_topic\":\"fuxa/history/no\",\"csv_field\":\"no\",\"unified_tag\":\"PV.Gas.NO\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_905f2653-2107c6e1\",\"fuxa_name\":\"SO2含量\",\"mqtt_topic\":\"fuxa/history/so2\",\"csv_field\":\"so2\",\"unified_tag\":\"PV.Gas.SO2\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_77b36a5a-b492c825\",\"fuxa_name\":\"窑头压力\",\"mqtt_topic\":\"fuxa/history/head_pressure\",\"csv_field\":\"head_pressure\",\"unified_tag\":\"PV.Pressure.Head\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_3abca9c2-1495fead\",\"fuxa_name\":\"窑尾压力\",\"mqtt_topic\":\"fuxa/history/tail_pressure\",\"csv_field\":\"tail_pressure\",\"unified_tag\":\"PV.Pressure.Tail\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_c85a1989-c9de3d9f\",\"fuxa_name\":\"预热级数\",\"mqtt_topic\":\"fuxa/history/preheat_level\",\"csv_field\":\"preheat_level\",\"unified_tag\":\"PV.Preheat.Level\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_a0ce3b21-3b27c7df\",\"fuxa_name\":\"温度代理\",\"mqtt_topic\":\"fuxa/history/temp_core\",\"csv_field\":\"temp_core_C\",\"unified_tag\":\"PV.Temp.CoreProxy\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_4b7d6528-da31fdf3\",\"fuxa_name\":\"窑头罩温度\",\"mqtt_topic\":\"fuxa/history/temp_kiln_head\",\"csv_field\":\"temp_kiln_head_C\",\"unified_tag\":\"PV.Temp.KilnHead\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_6d4003e7-49cee92b\",\"fuxa_name\":\"CH1壳温\",\"mqtt_topic\":\"fuxa/history/temp_shell_ch1\",\"csv_field\":\"temp_shell_ch1_C\",\"unified_tag\":\"PV.Temp.Shell.CH1\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_c8774d80-05f4f729\",\"fuxa_name\":\"CH2壳温\",\"mqtt_topic\":\"fuxa/history/temp_shell_ch2\",\"csv_field\":\"temp_shell_ch2_C\",\"unified_tag\":\"PV.Temp.Shell.CH2\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_e1a9ac6d-e2a50f91\",\"fuxa_name\":\"CH3壳温\",\"mqtt_topic\":\"fuxa/history/temp_shell_ch3\",\"csv_field\":\"temp_shell_ch3_C\",\"unified_tag\":\"PV.Temp.Shell.CH3\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_cbed38ca-08107382\",\"fuxa_name\":\"CH4壳温\",\"mqtt_topic\":\"fuxa/history/temp_shell_ch4\",\"csv_field\":\"temp_shell_ch4_C\",\"unified_tag\":\"PV.Temp.Shell.CH4\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_f18c3479-6db1656a\",\"fuxa_name\":\"CH5壳温\",\"mqtt_topic\":\"fuxa/history/temp_shell_ch5\",\"csv_field\":\"temp_shell_ch5_C\",\"unified_tag\":\"PV.Temp.Shell.CH5\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_bebbb5be-f88a2141\",\"fuxa_name\":\"壳温稳健值\",\"mqtt_topic\":\"fuxa/history/temp_shell_robust\",\"csv_field\":\"temp_shell_robust_C\",\"unified_tag\":\"PV.Temp.Shell.Robust\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_6e2f2e9d-d3d69229\",\"fuxa_name\":\"壳温均值\",\"mqtt_topic\":\"fuxa/history/temp_shell_avg\",\"csv_field\":\"temp_shell_avg_C\",\"unified_tag\":\"PV.Temp.Shell.Avg\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_e4a045b9-09dd16fd\",\"fuxa_name\":\"壳温极差\",\"mqtt_topic\":\"fuxa/history/temp_shell_spread\",\"csv_field\":\"temp_shell_spread_C\",\"unified_tag\":\"PV.Temp.Shell.Spread\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_7f3548ba-fe899311\",\"fuxa_name\":\"有效壳温点数\",\"mqtt_topic\":\"fuxa/history/temp_shell_count\",\"csv_field\":\"temp_shell_count\",\"unified_tag\":\"PV.Temp.Shell.Count\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_b2a0972e-34e3795a\",\"fuxa_name\":\"高温袋收尘进口温度\",\"mqtt_topic\":\"fuxa/history/temp_bag_in\",\"csv_field\":\"temp_bag_in_C\",\"unified_tag\":\"PV.Temp.BagIn\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_698653d2-6553ba2e\",\"fuxa_name\":\"高温袋收尘出口温度\",\"mqtt_topic\":\"fuxa/history/temp_bag_out\",\"csv_field\":\"temp_bag_out_C\",\"unified_tag\":\"PV.Temp.BagOut\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_06a95306-2e31b0be\",\"fuxa_name\":\"篦冷机出风温度\",\"mqtt_topic\":\"fuxa/history/temp_cooler_air_out\",\"csv_field\":\"temp_cooler_air_out_C\",\"unified_tag\":\"PV.Temp.CoolerAirOut\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_1935c85d-e78f16c7\",\"fuxa_name\":\"篦冷机下料温度\",\"mqtt_topic\":\"fuxa/history/temp_cooler_discharge\",\"csv_field\":\"temp_cooler_discharge_C\",\"unified_tag\":\"PV.Temp.CoolerDischarge\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_47541308-2319c3d7\",\"fuxa_name\":\"软测物料温度\",\"mqtt_topic\":\"fuxa/history/sm_tsoft\",\"csv_field\":\"sm_tsoft\",\"unified_tag\":\"SM.TSoft\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_9b4f9c21-499215f4\",\"fuxa_name\":\"料芯反应温度\",\"mqtt_topic\":\"fuxa/history/sm_trxn\",\"csv_field\":\"sm_trxn\",\"unified_tag\":\"SM.TRxn\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_e44b1007-ea3b59c6\",\"fuxa_name\":\"机理转化率\",\"mqtt_topic\":\"fuxa/history/sm_xphys\",\"csv_field\":\"sm_xphys\",\"unified_tag\":\"SM.XPhys\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_4178b640-1d3a0f69\",\"fuxa_name\":\"灰箱转化率Xhat\",\"mqtt_topic\":\"fuxa/history/sm_xhat\",\"csv_field\":\"sm_xhat\",\"unified_tag\":\"SM.XHat\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_6568bb62-4399ad42\",\"fuxa_name\":\"软测置信度\",\"mqtt_topic\":\"fuxa/history/sm_confidence\",\"csv_field\":\"sm_confidence\",\"unified_tag\":\"SM.Confidence\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_d0e83281-f40990c2\",\"fuxa_name\":\"动力学Keff\",\"mqtt_topic\":\"fuxa/history/sm_keff\",\"csv_field\":\"sm_keff\",\"unified_tag\":\"SM.Keff\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_e5382f89-06f29e31\",\"fuxa_name\":\"温度残差\",\"mqtt_topic\":\"fuxa/history/sm_residual_temp\",\"csv_field\":\"sm_residual_temp\",\"unified_tag\":\"SM.Residual.Temp\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_c63a4ff4-3c884577\",\"fuxa_name\":\"停留时间Tau\",\"mqtt_topic\":\"fuxa/history/sm_tau\",\"csv_field\":\"sm_tau\",\"unified_tag\":\"SM.Tau\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_1c88ccc1-6a4a1218\",\"fuxa_name\":\"总迟滞ThetaDead\",\"mqtt_topic\":\"fuxa/history/sm_theta_dead\",\"csv_field\":\"sm_theta_dead\",\"unified_tag\":\"SM.ThetaDead\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_16eae932-1dc5435b\",\"fuxa_name\":\"1113天然气调节阀1反馈\",\"mqtt_topic\":\"fuxa/history/1113_valve1\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_599f31ae-df0e432e\",\"fuxa_name\":\"1113天然气调节阀2反馈\",\"mqtt_topic\":\"fuxa/history/1113_valve2\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_79057f2a-40ca45db\",\"fuxa_name\":\"1113燃气压力反馈\",\"mqtt_topic\":\"fuxa/history/1113_gas_press\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_910bc40c-fb994303\",\"fuxa_name\":\"1113风机电流反馈\",\"mqtt_topic\":\"fuxa/history/1113_fan_current\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_39f35765-260d4014\",\"fuxa_name\":\"1113燃气流量反馈\",\"mqtt_topic\":\"fuxa/history/1113_gas_flow\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_5ddf4a82-b87a4cf2\",\"fuxa_name\":\"1113风机频率反馈\",\"mqtt_topic\":\"fuxa/history/1113_fan_freq\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_408cecb8-ce8c4771\",\"fuxa_name\":\"1203天然气调节阀反馈\",\"mqtt_topic\":\"fuxa/history/1203_valve\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_1e3b3f67-e9524f6c\",\"fuxa_name\":\"1203风机电流反馈\",\"mqtt_topic\":\"fuxa/history/1203_fan_current\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"}]);\nmsg.payload = { loaded: true, tags: 51 };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 40,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "inj_tick",
+    "type": "inject",
+    "z": "tab_lishishu_replay",
+    "name": "回放 tick 1s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 90,
+    "wires": [
+      [
+        "fn_replay"
+      ]
+    ]
+  },
+  {
+    "id": "inj_reset",
+    "type": "inject",
+    "z": "tab_lishishu_replay",
+    "name": "重置回放",
+    "props": [
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "reset",
+    "x": 140,
+    "y": 140,
+    "wires": [
+      [
+        "fn_replay"
+      ]
+    ]
+  },
+  {
+    "id": "fn_replay",
+    "type": "function",
+    "z": "tab_lishishu_replay",
+    "name": "读取CSV并发布MQTT点位",
+    "func": "const DATASET_FILES = {\"202634_2026326\":\"/data/codex_fuxa_replay/proxy_timeseries_202634_2026326.csv\",\"202666_202668\":\"/data/codex_fuxa_replay/proxy_timeseries_202666_202668_augmented.csv\"};\nconst DATASET_LABELS = {\"202634_2026326\":\"2026-03-04 至 2026-03-27 历史过程\",\"202666_202668\":\"2026-06-06 至 2026-06-08 历史过程\"};\nconst DEFAULT_DATASET_ID = \"202634_2026326\";\nconst mapping = [{\"fuxa_tag_id\":\"t_02d677c9-0f564cb7\",\"fuxa_name\":\"记录时间\",\"mqtt_topic\":\"fuxa/history/record_time\",\"csv_field\":\"timestamp\",\"unified_tag\":\"PV.Record.Time\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_2d90940e-55d60813\",\"fuxa_name\":\"阶段\",\"mqtt_topic\":\"fuxa/history/stage\",\"csv_field\":\"stage\",\"unified_tag\":\"PV.Stage.Code\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_7d875454-a8d138ef\",\"fuxa_name\":\"1103流量反馈\",\"mqtt_topic\":\"fuxa/history/1103_feed_flow\",\"csv_field\":\"feed_1103\",\"unified_tag\":\"PV.1103.FeedFlow\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_166ba455-0aecab93\",\"fuxa_name\":\"1103累计流量\",\"mqtt_topic\":\"fuxa/history/1103_feed_total\",\"csv_field\":\"feed_1103_total\",\"unified_tag\":\"PV.1103.FeedTotal\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_df202eff-ab08eab3\",\"fuxa_name\":\"1305流量反馈\",\"mqtt_topic\":\"fuxa/history/1305_feed_flow\",\"csv_field\":\"feed_1305\",\"unified_tag\":\"PV.1305.FeedFlow.Ref\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_2218305c-306a704c\",\"fuxa_name\":\"UX-1201_FA窑速\",\"mqtt_topic\":\"fuxa/history/1201_kiln_speed\",\"csv_field\":\"kiln_speed_1201\",\"unified_tag\":\"PV.1201.KilnSpeed\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_143156d8-3e0aa925\",\"fuxa_name\":\"UX-1201-VSD\",\"mqtt_topic\":\"fuxa/history/1201_vsd\",\"csv_field\":\"vsd_1201\",\"unified_tag\":\"PV.1201.VSD\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_23158b82-cb7d4c5a\",\"fuxa_name\":\"1203燃气流量反馈\",\"mqtt_topic\":\"fuxa/history/1203_gas_flow\",\"csv_field\":\"fuel_1203\",\"unified_tag\":\"PV.1203.FuelFlow\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_d20b6337-873546cb\",\"fuxa_name\":\"1203燃气压力反馈\",\"mqtt_topic\":\"fuxa/history/1203_gas_press\",\"csv_field\":\"fuel_pressure_1203\",\"unified_tag\":\"PV.1203.FuelPressure\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_236feebe-a91a4b0d\",\"fuxa_name\":\"1203一次风机流量\",\"mqtt_topic\":\"fuxa/history/1203_fan_flow\",\"csv_field\":\"air_1203\",\"unified_tag\":\"PV.1203.AirFlow\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_239d0a80-3b814feb\",\"fuxa_name\":\"1203一次风机压力\",\"mqtt_topic\":\"fuxa/history/1203_fan_press\",\"csv_field\":\"air_pressure_1203\",\"unified_tag\":\"PV.1203.AirPressure\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_678f571e-d7a3427c\",\"fuxa_name\":\"1203风机频率反馈\",\"mqtt_topic\":\"fuxa/history/1203_fan_freq\",\"csv_field\":\"air_freq_1203\",\"unified_tag\":\"PV.1203.AirFreq\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_ad0e08f9-ba309984\",\"fuxa_name\":\"O2含量\",\"mqtt_topic\":\"fuxa/history/o2_pct\",\"csv_field\":\"o2_pct\",\"unified_tag\":\"PV.Gas.O2\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_78268e64-4208ae67\",\"fuxa_name\":\"CO含量\",\"mqtt_topic\":\"fuxa/history/co\",\"csv_field\":\"co\",\"unified_tag\":\"PV.Gas.CO\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_d56410ed-6bf6c133\",\"fuxa_name\":\"NO含量\",\"mqtt_topic\":\"fuxa/history/no\",\"csv_field\":\"no\",\"unified_tag\":\"PV.Gas.NO\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_905f2653-2107c6e1\",\"fuxa_name\":\"SO2含量\",\"mqtt_topic\":\"fuxa/history/so2\",\"csv_field\":\"so2\",\"unified_tag\":\"PV.Gas.SO2\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_77b36a5a-b492c825\",\"fuxa_name\":\"窑头压力\",\"mqtt_topic\":\"fuxa/history/head_pressure\",\"csv_field\":\"head_pressure\",\"unified_tag\":\"PV.Pressure.Head\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_3abca9c2-1495fead\",\"fuxa_name\":\"窑尾压力\",\"mqtt_topic\":\"fuxa/history/tail_pressure\",\"csv_field\":\"tail_pressure\",\"unified_tag\":\"PV.Pressure.Tail\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_c85a1989-c9de3d9f\",\"fuxa_name\":\"预热级数\",\"mqtt_topic\":\"fuxa/history/preheat_level\",\"csv_field\":\"preheat_level\",\"unified_tag\":\"PV.Preheat.Level\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_a0ce3b21-3b27c7df\",\"fuxa_name\":\"温度代理\",\"mqtt_topic\":\"fuxa/history/temp_core\",\"csv_field\":\"temp_core_C\",\"unified_tag\":\"PV.Temp.CoreProxy\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_4b7d6528-da31fdf3\",\"fuxa_name\":\"窑头罩温度\",\"mqtt_topic\":\"fuxa/history/temp_kiln_head\",\"csv_field\":\"temp_kiln_head_C\",\"unified_tag\":\"PV.Temp.KilnHead\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_6d4003e7-49cee92b\",\"fuxa_name\":\"CH1壳温\",\"mqtt_topic\":\"fuxa/history/temp_shell_ch1\",\"csv_field\":\"temp_shell_ch1_C\",\"unified_tag\":\"PV.Temp.Shell.CH1\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_c8774d80-05f4f729\",\"fuxa_name\":\"CH2壳温\",\"mqtt_topic\":\"fuxa/history/temp_shell_ch2\",\"csv_field\":\"temp_shell_ch2_C\",\"unified_tag\":\"PV.Temp.Shell.CH2\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_e1a9ac6d-e2a50f91\",\"fuxa_name\":\"CH3壳温\",\"mqtt_topic\":\"fuxa/history/temp_shell_ch3\",\"csv_field\":\"temp_shell_ch3_C\",\"unified_tag\":\"PV.Temp.Shell.CH3\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_cbed38ca-08107382\",\"fuxa_name\":\"CH4壳温\",\"mqtt_topic\":\"fuxa/history/temp_shell_ch4\",\"csv_field\":\"temp_shell_ch4_C\",\"unified_tag\":\"PV.Temp.Shell.CH4\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_f18c3479-6db1656a\",\"fuxa_name\":\"CH5壳温\",\"mqtt_topic\":\"fuxa/history/temp_shell_ch5\",\"csv_field\":\"temp_shell_ch5_C\",\"unified_tag\":\"PV.Temp.Shell.CH5\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_bebbb5be-f88a2141\",\"fuxa_name\":\"壳温稳健值\",\"mqtt_topic\":\"fuxa/history/temp_shell_robust\",\"csv_field\":\"temp_shell_robust_C\",\"unified_tag\":\"PV.Temp.Shell.Robust\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_6e2f2e9d-d3d69229\",\"fuxa_name\":\"壳温均值\",\"mqtt_topic\":\"fuxa/history/temp_shell_avg\",\"csv_field\":\"temp_shell_avg_C\",\"unified_tag\":\"PV.Temp.Shell.Avg\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_e4a045b9-09dd16fd\",\"fuxa_name\":\"壳温极差\",\"mqtt_topic\":\"fuxa/history/temp_shell_spread\",\"csv_field\":\"temp_shell_spread_C\",\"unified_tag\":\"PV.Temp.Shell.Spread\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_7f3548ba-fe899311\",\"fuxa_name\":\"有效壳温点数\",\"mqtt_topic\":\"fuxa/history/temp_shell_count\",\"csv_field\":\"temp_shell_count\",\"unified_tag\":\"PV.Temp.Shell.Count\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_b2a0972e-34e3795a\",\"fuxa_name\":\"高温袋收尘进口温度\",\"mqtt_topic\":\"fuxa/history/temp_bag_in\",\"csv_field\":\"temp_bag_in_C\",\"unified_tag\":\"PV.Temp.BagIn\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_698653d2-6553ba2e\",\"fuxa_name\":\"高温袋收尘出口温度\",\"mqtt_topic\":\"fuxa/history/temp_bag_out\",\"csv_field\":\"temp_bag_out_C\",\"unified_tag\":\"PV.Temp.BagOut\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_06a95306-2e31b0be\",\"fuxa_name\":\"篦冷机出风温度\",\"mqtt_topic\":\"fuxa/history/temp_cooler_air_out\",\"csv_field\":\"temp_cooler_air_out_C\",\"unified_tag\":\"PV.Temp.CoolerAirOut\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_1935c85d-e78f16c7\",\"fuxa_name\":\"篦冷机下料温度\",\"mqtt_topic\":\"fuxa/history/temp_cooler_discharge\",\"csv_field\":\"temp_cooler_discharge_C\",\"unified_tag\":\"PV.Temp.CoolerDischarge\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_47541308-2319c3d7\",\"fuxa_name\":\"软测物料温度\",\"mqtt_topic\":\"fuxa/history/sm_tsoft\",\"csv_field\":\"sm_tsoft\",\"unified_tag\":\"SM.TSoft\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_9b4f9c21-499215f4\",\"fuxa_name\":\"料芯反应温度\",\"mqtt_topic\":\"fuxa/history/sm_trxn\",\"csv_field\":\"sm_trxn\",\"unified_tag\":\"SM.TRxn\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_e44b1007-ea3b59c6\",\"fuxa_name\":\"机理转化率\",\"mqtt_topic\":\"fuxa/history/sm_xphys\",\"csv_field\":\"sm_xphys\",\"unified_tag\":\"SM.XPhys\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_4178b640-1d3a0f69\",\"fuxa_name\":\"灰箱转化率Xhat\",\"mqtt_topic\":\"fuxa/history/sm_xhat\",\"csv_field\":\"sm_xhat\",\"unified_tag\":\"SM.XHat\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_6568bb62-4399ad42\",\"fuxa_name\":\"软测置信度\",\"mqtt_topic\":\"fuxa/history/sm_confidence\",\"csv_field\":\"sm_confidence\",\"unified_tag\":\"SM.Confidence\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_d0e83281-f40990c2\",\"fuxa_name\":\"动力学Keff\",\"mqtt_topic\":\"fuxa/history/sm_keff\",\"csv_field\":\"sm_keff\",\"unified_tag\":\"SM.Keff\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_e5382f89-06f29e31\",\"fuxa_name\":\"温度残差\",\"mqtt_topic\":\"fuxa/history/sm_residual_temp\",\"csv_field\":\"sm_residual_temp\",\"unified_tag\":\"SM.Residual.Temp\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_c63a4ff4-3c884577\",\"fuxa_name\":\"停留时间Tau\",\"mqtt_topic\":\"fuxa/history/sm_tau\",\"csv_field\":\"sm_tau\",\"unified_tag\":\"SM.Tau\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_1c88ccc1-6a4a1218\",\"fuxa_name\":\"总迟滞ThetaDead\",\"mqtt_topic\":\"fuxa/history/sm_theta_dead\",\"csv_field\":\"sm_theta_dead\",\"unified_tag\":\"SM.ThetaDead\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_16eae932-1dc5435b\",\"fuxa_name\":\"1113天然气调节阀1反馈\",\"mqtt_topic\":\"fuxa/history/1113_valve1\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_599f31ae-df0e432e\",\"fuxa_name\":\"1113天然气调节阀2反馈\",\"mqtt_topic\":\"fuxa/history/1113_valve2\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_79057f2a-40ca45db\",\"fuxa_name\":\"1113燃气压力反馈\",\"mqtt_topic\":\"fuxa/history/1113_gas_press\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_910bc40c-fb994303\",\"fuxa_name\":\"1113风机电流反馈\",\"mqtt_topic\":\"fuxa/history/1113_fan_current\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_39f35765-260d4014\",\"fuxa_name\":\"1113燃气流量反馈\",\"mqtt_topic\":\"fuxa/history/1113_gas_flow\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_5ddf4a82-b87a4cf2\",\"fuxa_name\":\"1113风机频率反馈\",\"mqtt_topic\":\"fuxa/history/1113_fan_freq\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_408cecb8-ce8c4771\",\"fuxa_name\":\"1203天然气调节阀反馈\",\"mqtt_topic\":\"fuxa/history/1203_valve\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"},{\"fuxa_tag_id\":\"t_1e3b3f67-e9524f6c\",\"fuxa_name\":\"1203风机电流反馈\",\"mqtt_topic\":\"fuxa/history/1203_fan_current\",\"csv_field\":\"\",\"unified_tag\":\"\",\"direction\":\"Node-RED -> MQTT -> FUXA\"}];\n\nfunction normalizeDatasetId(datasetId) {\n  return Object.prototype.hasOwnProperty.call(DATASET_FILES, datasetId) ? datasetId : DEFAULT_DATASET_ID;\n}\n\nfunction datasetCsvPath(datasetId) {\n  return DATASET_FILES[normalizeDatasetId(datasetId)];\n}\n\nfunction parseCsv(text) {\n  const lines = text.replace(/^\\uFEFF/, '').trim().split(String.fromCharCode(10)).map(line => line.replace(/\\r$/, ''));\n  const headers = lines.shift().split(',');\n  return lines.filter(line => line.length).map(line => {\n    const out = {};\n    let cur = '';\n    let quoted = false;\n    let col = 0;\n    for (let i = 0; i < line.length; i++) {\n      const ch = line[i];\n      if (ch === '\"') {\n        if (quoted && line[i + 1] === '\"') {\n          cur += '\"';\n          i++;\n        } else {\n          quoted = !quoted;\n        }\n        continue;\n      }\n      if (ch === ',' && !quoted) {\n        out[headers[col++]] = cur;\n        cur = '';\n        continue;\n      }\n      cur += ch;\n    }\n    out[headers[col]] = cur;\n    return out;\n  });\n}\n\nfunction num(v) {\n  if (v === undefined || v === null || v === '') return null;\n  const n = Number(v);\n  return Number.isFinite(n) ? n : v;\n}\n\nfunction clamp(v, min, max) {\n  return Math.max(min, Math.min(max, v));\n}\n\nfunction soft(row) {\n  const tempCore = Number(row.temp_core_C || row.temp_kiln_head_C || row.temp_shell_robust_C || 0);\n  const shell = Number(row.temp_shell_robust_C || row.temp_shell_avg_C || tempCore || 0);\n  const fuel = Number(row.fuel_1203 || 0);\n  const feed = Number(row.feed_1103 || 0);\n  const preheat = Number(row.preheat_level || 0);\n  const spread = Number(row.temp_shell_spread_C || 0);\n  const tsoft = clamp(tempCore * 0.65 + shell * 0.25 + preheat * 18 + fuel * 0.4, 20, 1150);\n  const trxn = clamp(Math.max(tsoft, tempCore) * 1.18 + 110, 20, 1150);\n  const tempGate = clamp((trxn - 780) / 200, 0, 1);\n  const feedGate = feed > 50 ? 1 : 0;\n  const xphys = clamp(tempGate * feedGate * 0.92, 0, 0.96);\n  const confidence = clamp(0.8 - Math.max(0, spread - 80) / 600, 0.35, 0.95);\n  const keff = tempGate * feedGate * 0.003;\n  return {\n    sm_tsoft: tsoft,\n    sm_trxn: trxn,\n    sm_xphys: xphys,\n    sm_xhat: xphys,\n    sm_confidence: confidence,\n    sm_keff: keff,\n    sm_residual_temp: tempCore - tsoft,\n    sm_tau: 90,\n    sm_theta_dead: 230\n  };\n}\n\nfunction point(value, unit) {\n  const ok = value !== null && value !== undefined && value !== '';\n  return { value: ok ? value : null, unit: unit || '', quality: ok ? 'good' : 'bad', ts: new Date().toISOString() };\n}\n\nfunction unitFor(tag) {\n  if (!tag) return '';\n  if (tag.includes('Temp') || tag === 'SM.TSoft' || tag === 'SM.TRxn') return 'C';\n  if (tag.includes('Confidence') || tag.includes('XHat') || tag.includes('XPhys')) return 'fraction';\n  if (tag.includes('Keff')) return '1/min';\n  if (tag.includes('Tau') || tag.includes('ThetaDead')) return 'min';\n  if (tag.includes('KilnSpeed')) return 'r/min';\n  if (tag.includes('FuelFlow')) return 'Nm3/h';\n  if (tag.includes('O2')) return '%';\n  return 'raw';\n}\n\nfunction fallbackValue(name, row) {\n  if (name === '1113天然气调节阀1反馈') return Number(row.fuel_1203 || 0) > 0 ? 1 : 0;\n  if (name === '1113天然气调节阀2反馈') return Number(row.fuel_1203 || 0) > 0 ? 1 : 0;\n  if (name === '1113燃气压力反馈') return num(row.fuel_pressure_1203 || 0);\n  if (name === '1113风机电流反馈') return num(row.air_freq_1203 || 0);\n  if (name === '1113燃气流量反馈') return num(row.fuel_1203 || 0);\n  if (name === '1113风机频率反馈') return num(row.air_freq_1203 || 0);\n  if (name === '1203天然气调节阀反馈') return Number(row.fuel_1203 || 0) > 0 ? 1 : 0;\n  if (name === '1203风机电流反馈') return num(row.air_freq_1203 || 0);\n  return null;\n}\n\nfunction loadRowsForDataset(datasetId) {\n  const did = normalizeDatasetId(datasetId);\n  const cache = global.get('replayRowsByDataset') || {};\n  if (!cache[did]) {\n    cache[did] = parseCsv(fs.readFileSync(datasetCsvPath(did), 'utf8'));\n    global.set('replayRowsByDataset', cache);\n  }\n  return cache[did];\n}\n\nfunction currentReplayState() {\n  const state = global.get('replayState') || {};\n  const datasetId = normalizeDatasetId(state.datasetId || global.get('replayDatasetId') || DEFAULT_DATASET_ID);\n  return {\n    datasetId,\n    index: Number.isFinite(Number(state.index)) ? Number(state.index) : Number(global.get('replayIndex') || 0),\n    paused: typeof state.paused === 'boolean' ? state.paused : !!global.get('replayPaused'),\n  };\n}\n\nfunction persistReplayState(state) {\n  const normalized = {\n    datasetId: normalizeDatasetId(state.datasetId),\n    index: Math.max(0, Math.trunc(Number(state.index) || 0)),\n    paused: !!state.paused,\n  };\n  global.set('replayState', normalized);\n  global.set('replayDatasetId', normalized.datasetId);\n  global.set('replayIndex', normalized.index);\n  global.set('replayPaused', normalized.paused);\n  return normalized;\n}\n\nlet state = currentReplayState();\nif (msg.topic === 'dataset' && msg.datasetId) state.datasetId = normalizeDatasetId(msg.datasetId);\nif (msg.topic === 'reset') {\n  state.index = 0;\n  state.paused = false;\n}\nif (msg.topic === 'pause') state.paused = true;\nif (msg.topic === 'play' || msg.topic === 'resume') state.paused = false;\nif (msg.topic === 'jump' || msg.topic === 'seek') {\n  if (Number.isFinite(Number(msg.index))) state.index = Math.max(0, Math.trunc(Number(msg.index)));\n  if (typeof msg.paused === 'boolean') state.paused = msg.paused;\n}\nlet rows = loadRowsForDataset(state.datasetId);\nif (state.paused && msg.topic !== 'reset' && msg.topic !== 'dataset' && msg.topic !== 'jump' && msg.topic !== 'seek') return null;\nif (state.index >= rows.length) state.index = 0;\nconst row = rows[state.index];\nstate.index += 1;\npersistReplayState(state);\nconst sm = soft(row);\nconst full = Object.assign({}, row, sm);\nconst valuesByTag = {};\nconst valuesByTopic = {};\nconst messages = [];\n\nfor (const m of mapping) {\n  let value = null;\n  if (m.csv_field && Object.prototype.hasOwnProperty.call(full, m.csv_field)) value = num(full[m.csv_field]);\n  else value = fallbackValue(m.fuxa_name, row);\n  if (value !== null && value !== undefined) {\n    valuesByTopic[m.mqtt_topic] = value;\n    if (m.unified_tag) valuesByTag[m.unified_tag] = point(value, unitFor(m.unified_tag));\n    messages.push({ topic: m.mqtt_topic, payload: value, retain: true });\n  }\n}\nvaluesByTag['PV.Record.Time'] = point(row.timestamp, '');\nvaluesByTag['PV.Stage.Code'] = point(row.stage, '');\n\nconst current = {\n  datasetId: state.datasetId,\n  datasetLabel: DATASET_LABELS[state.datasetId] || state.datasetId,\n  ts: row.timestamp,\n  index: state.index - 1,\n  nextIndex: state.index,\n  count: rows.length,\n  row: full,\n  values: valuesByTag,\n  rawValues: full,\n  topicValues: valuesByTopic\n};\nglobal.set('currentReplayRow', current);\nmsg.payload = {\n  datasetId: current.datasetId,\n  index: current.index,\n  timestamp: current.ts,\n  published: messages.length,\n  values: valuesByTag\n};\nnode.send([messages, msg]);\nreturn null;",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "x": 410,
+    "y": 100,
+    "wires": [
+      [
+        "mqtt_out"
+      ],
+      [
+        "debug_status"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_out",
+    "type": "mqtt out",
+    "z": "tab_lishishu_replay",
+    "name": "发布到FUXA topics",
+    "topic": "",
+    "qos": "0",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "mqtt_broker_local",
+    "x": 700,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "debug_status",
+    "type": "debug",
+    "z": "tab_lishishu_replay",
+    "name": "回放状态",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload.timestamp",
+    "statusType": "msg",
+    "x": 690,
+    "y": 130,
+    "wires": []
+  },
+  {
+    "id": "http_tags",
+    "type": "http in",
+    "z": "tab_lishishu_replay",
+    "name": "GET /api/tag-registry",
+    "url": "/api/tag-registry",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 190,
+    "y": 220,
+    "wires": [
+      [
+        "fn_tags"
+      ]
+    ]
+  },
+  {
+    "id": "fn_tags",
+    "type": "function",
+    "z": "tab_lishishu_replay",
+    "name": "返回 /api/tag-registry",
+    "func": "msg.headers = { 'content-type': 'application/json; charset=utf-8' };\nmsg.payload = JSON.parse(fs.readFileSync(\"/data/codex_fuxa_replay/tag_registry.json\", 'utf8'));\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "x": 470,
+    "y": 220,
+    "wires": [
+      [
+        "http_resp_tags"
+      ]
+    ]
+  },
+  {
+    "id": "http_resp_tags",
+    "type": "http response",
+    "z": "tab_lishishu_replay",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 740,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "http_current",
+    "type": "http in",
+    "z": "tab_lishishu_replay",
+    "name": "GET /api/current",
+    "url": "/api/current",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 190,
+    "y": 280,
+    "wires": [
+      [
+        "fn_current"
+      ]
+    ]
+  },
+  {
+    "id": "fn_current",
+    "type": "function",
+    "z": "tab_lishishu_replay",
+    "name": "返回 /api/current",
+    "func": "const cur = global.get('currentReplayRow') || { datasetId: null, ts: null, values: {}, rawValues: {} };\nconst q = (msg.req && msg.req.query) || {};\nif (q.tags && cur.values) {\n  const wanted = String(q.tags).split(',').map(s => s.trim()).filter(Boolean);\n  const filtered = {};\n  for (const tag of wanted) filtered[tag] = cur.values[tag] || { value: null, unit: '', quality: 'bad', ts: cur.ts || null };\n  msg.payload = Object.assign({}, cur, { values: filtered });\n} else {\n  msg.payload = cur;\n}\nmsg.headers = { 'content-type': 'application/json; charset=utf-8' };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 280,
+    "wires": [
+      [
+        "http_resp_current"
+      ]
+    ]
+  },
+  {
+    "id": "http_resp_current",
+    "type": "http response",
+    "z": "tab_lishishu_replay",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 740,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "http_history",
+    "type": "http in",
+    "z": "tab_lishishu_replay",
+    "name": "GET /api/history",
+    "url": "/api/history",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 190,
+    "y": 340,
+    "wires": [
+      [
+        "fn_history"
+      ]
+    ]
+  },
+  {
+    "id": "fn_history",
+    "type": "function",
+    "z": "tab_lishishu_replay",
+    "name": "返回 /api/history",
+    "func": "const DATASET_FILES = {\"202634_2026326\":\"/data/codex_fuxa_replay/proxy_timeseries_202634_2026326.csv\",\"202666_202668\":\"/data/codex_fuxa_replay/proxy_timeseries_202666_202668_augmented.csv\"};\nconst DEFAULT_DATASET_ID = \"202634_2026326\";\n\nfunction normalizeDatasetId(datasetId) {\n  return Object.prototype.hasOwnProperty.call(DATASET_FILES, datasetId) ? datasetId : DEFAULT_DATASET_ID;\n}\n\nfunction parseCsv(text) {\n  const lines = text.replace(/^\\uFEFF/, '').trim().split(String.fromCharCode(10)).map(line => line.replace(/\\r$/, ''));\n  const headers = lines.shift().split(',');\n  return lines.filter(Boolean).map(line => {\n    const cols = line.split(',');\n    const out = {};\n    headers.forEach((h, i) => out[h] = cols[i]);\n    return out;\n  });\n}\n\nfunction loadRowsForDataset(datasetId) {\n  const did = normalizeDatasetId(datasetId);\n  const cache = global.get('replayRowsByDataset') || {};\n  if (!cache[did]) {\n    cache[did] = parseCsv(fs.readFileSync(DATASET_FILES[did], 'utf8'));\n    global.set('replayRowsByDataset', cache);\n  }\n  return cache[did];\n}\n\nconst q = (msg.req && msg.req.query) || {};\nconst datasetId = normalizeDatasetId(q.datasetId || global.get('replayDatasetId') || DEFAULT_DATASET_ID);\nconst rows = loadRowsForDataset(datasetId);\nconst limit = Math.max(1, Math.min(Number(q.limit || 1000), 6912));\nconst start = Math.max(0, Number(q.offset || 0));\nconst slice = rows.slice(start, start + limit);\nmsg.payload = { datasetId, count: rows.length, offset: start, limit, rows: slice };\nmsg.headers = { 'content-type': 'application/json; charset=utf-8' };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "x": 470,
+    "y": 340,
+    "wires": [
+      [
+        "http_resp_history"
+      ]
+    ]
+  },
+  {
+    "id": "http_resp_history",
+    "type": "http response",
+    "z": "tab_lishishu_replay",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 740,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "http_html",
+    "type": "http in",
+    "z": "tab_lishishu_replay",
+    "name": "GET /codex_fuxa_replay/process_replay_multiperiod.html",
+    "url": "/codex_fuxa_replay/process_replay_multiperiod.html",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 190,
+    "y": 420,
+    "wires": [
+      [
+        "fn_html"
+      ]
+    ]
+  },
+  {
+    "id": "fn_html",
+    "type": "function",
+    "z": "tab_lishishu_replay",
+    "name": "返回 /codex_fuxa_replay/process_replay_multiperiod.html",
+    "func": "msg.payload = fs.readFileSync(\"/data/codex_fuxa_replay/process_replay_multiperiod.html\");\nmsg.headers = { 'content-type': \"text/html; charset=utf-8\" };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "x": 470,
+    "y": 420,
+    "wires": [
+      [
+        "http_resp_html"
+      ]
+    ]
+  },
+  {
+    "id": "http_resp_html",
+    "type": "http response",
+    "z": "tab_lishishu_replay",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 740,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "http_tag_file",
+    "type": "http in",
+    "z": "tab_lishishu_replay",
+    "name": "GET /codex_fuxa_replay/tag_registry.json",
+    "url": "/codex_fuxa_replay/tag_registry.json",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 190,
+    "y": 480,
+    "wires": [
+      [
+        "fn_tag_file"
+      ]
+    ]
+  },
+  {
+    "id": "fn_tag_file",
+    "type": "function",
+    "z": "tab_lishishu_replay",
+    "name": "返回 /codex_fuxa_replay/tag_registry.json",
+    "func": "msg.payload = fs.readFileSync(\"/data/codex_fuxa_replay/tag_registry.json\");\nmsg.headers = { 'content-type': \"application/json; charset=utf-8\" };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "x": 470,
+    "y": 480,
+    "wires": [
+      [
+        "http_resp_tag_file"
+      ]
+    ]
+  },
+  {
+    "id": "http_resp_tag_file",
+    "type": "http response",
+    "z": "tab_lishishu_replay",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 740,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "http_replay_control",
+    "type": "http in",
+    "z": "tab_lishishu_replay",
+    "name": "GET /api/replay/control",
+    "url": "/api/replay/control",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 190,
+    "y": 540,
+    "wires": [
+      [
+        "fn_replay_control"
+      ]
+    ]
+  },
+  {
+    "id": "fn_replay_control",
+    "type": "function",
+    "z": "tab_lishishu_replay",
+    "name": "返回 /api/replay/control",
+    "func": "const DATASET_FILES = {\"202634_2026326\":\"/data/codex_fuxa_replay/proxy_timeseries_202634_2026326.csv\",\"202666_202668\":\"/data/codex_fuxa_replay/proxy_timeseries_202666_202668_augmented.csv\"};\nconst DATASET_LABELS = {\"202634_2026326\":\"2026-03-04 至 2026-03-27 历史过程\",\"202666_202668\":\"2026-06-06 至 2026-06-08 历史过程\"};\nconst DEFAULT_DATASET_ID = \"202634_2026326\";\n\nfunction normalizeDatasetId(datasetId) {\n  return Object.prototype.hasOwnProperty.call(DATASET_FILES, datasetId) ? datasetId : DEFAULT_DATASET_ID;\n}\n\nfunction parseCsv(text) {\n  const lines = text.replace(/^\\uFEFF/, '').trim().split(String.fromCharCode(10)).map(line => line.replace(/\\r$/, ''));\n  const headers = lines.shift().split(',');\n  return lines.filter(Boolean).map(line => {\n    const cols = line.split(',');\n    const out = {};\n    headers.forEach((h, i) => out[h] = cols[i]);\n    return out;\n  });\n}\n\nfunction loadRowsForDataset(datasetId) {\n  const did = normalizeDatasetId(datasetId);\n  const cache = global.get('replayRowsByDataset') || {};\n  if (!cache[did]) {\n    cache[did] = parseCsv(fs.readFileSync(DATASET_FILES[did], 'utf8'));\n    global.set('replayRowsByDataset', cache);\n  }\n  return cache[did];\n}\n\nfunction currentReplayState() {\n  const state = global.get('replayState') || {};\n  const datasetId = normalizeDatasetId(state.datasetId || global.get('replayDatasetId') || DEFAULT_DATASET_ID);\n  return {\n    datasetId,\n    index: Number.isFinite(Number(state.index)) ? Number(state.index) : Number(global.get('replayIndex') || 0),\n    paused: typeof state.paused === 'boolean' ? state.paused : !!global.get('replayPaused'),\n  };\n}\n\nfunction persistReplayState(state) {\n  const normalized = {\n    datasetId: normalizeDatasetId(state.datasetId),\n    index: Math.max(0, Math.trunc(Number(state.index) || 0)),\n    paused: !!state.paused,\n  };\n  global.set('replayState', normalized);\n  global.set('replayDatasetId', normalized.datasetId);\n  global.set('replayIndex', normalized.index);\n  global.set('replayPaused', normalized.paused);\n  return normalized;\n}\n\nconst q = (msg.req && msg.req.query) || {};\nconst action = String(q.action || q.cmd || 'status').toLowerCase();\nlet state = currentReplayState();\nif (q.datasetId) state.datasetId = normalizeDatasetId(q.datasetId);\nif (action === 'dataset') {\n  state.datasetId = normalizeDatasetId(q.datasetId || state.datasetId);\n  state.index = Math.max(0, Math.trunc(Number(q.index || 0)));\n  if (q.paused === '1' || q.paused === 'true') state.paused = true;\n  else if (q.paused === '0' || q.paused === 'false') state.paused = false;\n}\nif (action === 'pause') state.paused = true;\nif (action === 'play' || action === 'resume') state.paused = false;\nif (action === 'reset') {\n  state.index = 0;\n  state.paused = false;\n}\nif (action === 'jump' || action === 'seek') {\n  if (Number.isFinite(Number(q.index || 0))) state.index = Math.max(0, Math.trunc(Number(q.index || 0)));\n  if (q.paused === '1' || q.paused === 'true') state.paused = true;\n  else if (q.paused === '0' || q.paused === 'false') state.paused = false;\n}\npersistReplayState(state);\nlet rows = loadRowsForDataset(state.datasetId);\nconst idx = Math.max(0, Math.min(Number(state.index || 0), rows.length - 1));\nstate.index = idx;\npersistReplayState(state);\nconst shouldReplay = action !== 'status';\nconst replayMsg = shouldReplay ? {\n  topic: action === 'dataset' ? 'dataset' : action,\n  datasetId: state.datasetId,\n  index: idx,\n  paused: state.paused,\n} : null;\nmsg.headers = { 'content-type': 'application/json; charset=utf-8' };\nconst responseMsg = {\n  ok: true,\n  action,\n  datasetId: state.datasetId,\n  datasetLabel: DATASET_LABELS[state.datasetId] || state.datasetId,\n  paused: !!state.paused,\n  index: idx,\n  count: rows.length,\n  ts: rows[idx] ? rows[idx].timestamp : null,\n  hint: 'jump/dataset 后最多等待 1 秒，下一次 tick 会发布该索引对应的 MQTT retain 点值。'\n};\nresponseMsg.headers = { 'content-type': 'application/json; charset=utf-8' };\nresponseMsg.payload = msg.payload;\nreturn [responseMsg, replayMsg];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "x": 470,
+    "y": 540,
+    "wires": [
+      [
+        "http_resp_replay_control"
+      ],
+      [
+        "fn_replay"
+      ]
+    ]
+  },
+  {
+    "id": "http_resp_replay_control",
+    "type": "http response",
+    "z": "tab_lishishu_replay",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 740,
+    "y": 540,
+    "wires": []
+  }
+]

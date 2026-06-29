@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env
+
+# Local/generated bulky working artifacts outside the deployment bundle.
+render_*/
+tmp/
+textutil_preview/
+outputs/*/logs/
+outputs/*/runtime/
+
+# Keep current deployment snapshot tracked, but not runtime backups.
+deploy/**/*.bak*
+deploy/**/.config.*.backup

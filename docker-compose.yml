@@ -1,0 +1,45 @@
+name: zutai
+
+services:
+  fuxa:
+    image: frangoteam/fuxa:latest
+    container_name: zutai-fuxa
+    restart: unless-stopped
+    ports:
+      - "${FUXA_PORT:-1881}:1881"
+    volumes:
+      - ./deploy/fuxa_appdata:/usr/src/app/FUXA/server/_appdata
+    depends_on:
+      - s7sim
+    networks:
+      - zutai
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: zutai-nodered
+    restart: unless-stopped
+    ports:
+      - "${NODERED_PORT:-1880}:1880"
+    volumes:
+      - ./deploy/nodered_data:/data
+    depends_on:
+      - s7sim
+    networks:
+      - zutai
+
+  s7sim:
+    build:
+      context: ./deploy/s7sim
+    container_name: zutai-s7sim
+    restart: unless-stopped
+    expose:
+      - "102"
+      - "15020"
+    volumes:
+      - ./deploy/s7sim/s7_simulator_config.json:/config/s7_simulator_config.json:ro
+    networks:
+      - zutai
+
+networks:
+  zutai:
+    driver: bridge

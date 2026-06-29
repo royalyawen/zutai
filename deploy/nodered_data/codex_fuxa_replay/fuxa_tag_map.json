@@ -1,0 +1,410 @@
+[
+  {
+    "fuxa_tag_id": "t_02d677c9-0f564cb7",
+    "fuxa_name": "记录时间",
+    "mqtt_topic": "fuxa/history/record_time",
+    "csv_field": "timestamp",
+    "unified_tag": "PV.Record.Time",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_2d90940e-55d60813",
+    "fuxa_name": "阶段",
+    "mqtt_topic": "fuxa/history/stage",
+    "csv_field": "stage",
+    "unified_tag": "PV.Stage.Code",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_7d875454-a8d138ef",
+    "fuxa_name": "1103流量反馈",
+    "mqtt_topic": "fuxa/history/1103_feed_flow",
+    "csv_field": "feed_1103",
+    "unified_tag": "PV.1103.FeedFlow",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_166ba455-0aecab93",
+    "fuxa_name": "1103累计流量",
+    "mqtt_topic": "fuxa/history/1103_feed_total",
+    "csv_field": "feed_1103_total",
+    "unified_tag": "PV.1103.FeedTotal",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_df202eff-ab08eab3",
+    "fuxa_name": "1305流量反馈",
+    "mqtt_topic": "fuxa/history/1305_feed_flow",
+    "csv_field": "feed_1305",
+    "unified_tag": "PV.1305.FeedFlow.Ref",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_2218305c-306a704c",
+    "fuxa_name": "UX-1201_FA窑速",
+    "mqtt_topic": "fuxa/history/1201_kiln_speed",
+    "csv_field": "kiln_speed_1201",
+    "unified_tag": "PV.1201.KilnSpeed",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_143156d8-3e0aa925",
+    "fuxa_name": "UX-1201-VSD",
+    "mqtt_topic": "fuxa/history/1201_vsd",
+    "csv_field": "vsd_1201",
+    "unified_tag": "PV.1201.VSD",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_23158b82-cb7d4c5a",
+    "fuxa_name": "1203燃气流量反馈",
+    "mqtt_topic": "fuxa/history/1203_gas_flow",
+    "csv_field": "fuel_1203",
+    "unified_tag": "PV.1203.FuelFlow",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_d20b6337-873546cb",
+    "fuxa_name": "1203燃气压力反馈",
+    "mqtt_topic": "fuxa/history/1203_gas_press",
+    "csv_field": "fuel_pressure_1203",
+    "unified_tag": "PV.1203.FuelPressure",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_236feebe-a91a4b0d",
+    "fuxa_name": "1203一次风机流量",
+    "mqtt_topic": "fuxa/history/1203_fan_flow",
+    "csv_field": "air_1203",
+    "unified_tag": "PV.1203.AirFlow",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_239d0a80-3b814feb",
+    "fuxa_name": "1203一次风机压力",
+    "mqtt_topic": "fuxa/history/1203_fan_press",
+    "csv_field": "air_pressure_1203",
+    "unified_tag": "PV.1203.AirPressure",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_678f571e-d7a3427c",
+    "fuxa_name": "1203风机频率反馈",
+    "mqtt_topic": "fuxa/history/1203_fan_freq",
+    "csv_field": "air_freq_1203",
+    "unified_tag": "PV.1203.AirFreq",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_ad0e08f9-ba309984",
+    "fuxa_name": "O2含量",
+    "mqtt_topic": "fuxa/history/o2_pct",
+    "csv_field": "o2_pct",
+    "unified_tag": "PV.Gas.O2",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_78268e64-4208ae67",
+    "fuxa_name": "CO含量",
+    "mqtt_topic": "fuxa/history/co",
+    "csv_field": "co",
+    "unified_tag": "PV.Gas.CO",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_d56410ed-6bf6c133",
+    "fuxa_name": "NO含量",
+    "mqtt_topic": "fuxa/history/no",
+    "csv_field": "no",
+    "unified_tag": "PV.Gas.NO",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_905f2653-2107c6e1",
+    "fuxa_name": "SO2含量",
+    "mqtt_topic": "fuxa/history/so2",
+    "csv_field": "so2",
+    "unified_tag": "PV.Gas.SO2",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_77b36a5a-b492c825",
+    "fuxa_name": "窑头压力",
+    "mqtt_topic": "fuxa/history/head_pressure",
+    "csv_field": "head_pressure",
+    "unified_tag": "PV.Pressure.Head",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_3abca9c2-1495fead",
+    "fuxa_name": "窑尾压力",
+    "mqtt_topic": "fuxa/history/tail_pressure",
+    "csv_field": "tail_pressure",
+    "unified_tag": "PV.Pressure.Tail",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_c85a1989-c9de3d9f",
+    "fuxa_name": "预热级数",
+    "mqtt_topic": "fuxa/history/preheat_level",
+    "csv_field": "preheat_level",
+    "unified_tag": "PV.Preheat.Level",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_a0ce3b21-3b27c7df",
+    "fuxa_name": "温度代理",
+    "mqtt_topic": "fuxa/history/temp_core",
+    "csv_field": "temp_core_C",
+    "unified_tag": "PV.Temp.CoreProxy",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_4b7d6528-da31fdf3",
+    "fuxa_name": "窑头罩温度",
+    "mqtt_topic": "fuxa/history/temp_kiln_head",
+    "csv_field": "temp_kiln_head_C",
+    "unified_tag": "PV.Temp.KilnHead",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_6d4003e7-49cee92b",
+    "fuxa_name": "CH1壳温",
+    "mqtt_topic": "fuxa/history/temp_shell_ch1",
+    "csv_field": "temp_shell_ch1_C",
+    "unified_tag": "PV.Temp.Shell.CH1",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_c8774d80-05f4f729",
+    "fuxa_name": "CH2壳温",
+    "mqtt_topic": "fuxa/history/temp_shell_ch2",
+    "csv_field": "temp_shell_ch2_C",
+    "unified_tag": "PV.Temp.Shell.CH2",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_e1a9ac6d-e2a50f91",
+    "fuxa_name": "CH3壳温",
+    "mqtt_topic": "fuxa/history/temp_shell_ch3",
+    "csv_field": "temp_shell_ch3_C",
+    "unified_tag": "PV.Temp.Shell.CH3",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_cbed38ca-08107382",
+    "fuxa_name": "CH4壳温",
+    "mqtt_topic": "fuxa/history/temp_shell_ch4",
+    "csv_field": "temp_shell_ch4_C",
+    "unified_tag": "PV.Temp.Shell.CH4",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_f18c3479-6db1656a",
+    "fuxa_name": "CH5壳温",
+    "mqtt_topic": "fuxa/history/temp_shell_ch5",
+    "csv_field": "temp_shell_ch5_C",
+    "unified_tag": "PV.Temp.Shell.CH5",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_bebbb5be-f88a2141",
+    "fuxa_name": "壳温稳健值",
+    "mqtt_topic": "fuxa/history/temp_shell_robust",
+    "csv_field": "temp_shell_robust_C",
+    "unified_tag": "PV.Temp.Shell.Robust",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_6e2f2e9d-d3d69229",
+    "fuxa_name": "壳温均值",
+    "mqtt_topic": "fuxa/history/temp_shell_avg",
+    "csv_field": "temp_shell_avg_C",
+    "unified_tag": "PV.Temp.Shell.Avg",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_e4a045b9-09dd16fd",
+    "fuxa_name": "壳温极差",
+    "mqtt_topic": "fuxa/history/temp_shell_spread",
+    "csv_field": "temp_shell_spread_C",
+    "unified_tag": "PV.Temp.Shell.Spread",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_7f3548ba-fe899311",
+    "fuxa_name": "有效壳温点数",
+    "mqtt_topic": "fuxa/history/temp_shell_count",
+    "csv_field": "temp_shell_count",
+    "unified_tag": "PV.Temp.Shell.Count",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_b2a0972e-34e3795a",
+    "fuxa_name": "高温袋收尘进口温度",
+    "mqtt_topic": "fuxa/history/temp_bag_in",
+    "csv_field": "temp_bag_in_C",
+    "unified_tag": "PV.Temp.BagIn",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_698653d2-6553ba2e",
+    "fuxa_name": "高温袋收尘出口温度",
+    "mqtt_topic": "fuxa/history/temp_bag_out",
+    "csv_field": "temp_bag_out_C",
+    "unified_tag": "PV.Temp.BagOut",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_06a95306-2e31b0be",
+    "fuxa_name": "篦冷机出风温度",
+    "mqtt_topic": "fuxa/history/temp_cooler_air_out",
+    "csv_field": "temp_cooler_air_out_C",
+    "unified_tag": "PV.Temp.CoolerAirOut",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_1935c85d-e78f16c7",
+    "fuxa_name": "篦冷机下料温度",
+    "mqtt_topic": "fuxa/history/temp_cooler_discharge",
+    "csv_field": "temp_cooler_discharge_C",
+    "unified_tag": "PV.Temp.CoolerDischarge",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_47541308-2319c3d7",
+    "fuxa_name": "软测物料温度",
+    "mqtt_topic": "fuxa/history/sm_tsoft",
+    "csv_field": "sm_tsoft",
+    "unified_tag": "SM.TSoft",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_9b4f9c21-499215f4",
+    "fuxa_name": "料芯反应温度",
+    "mqtt_topic": "fuxa/history/sm_trxn",
+    "csv_field": "sm_trxn",
+    "unified_tag": "SM.TRxn",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_e44b1007-ea3b59c6",
+    "fuxa_name": "机理转化率",
+    "mqtt_topic": "fuxa/history/sm_xphys",
+    "csv_field": "sm_xphys",
+    "unified_tag": "SM.XPhys",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_4178b640-1d3a0f69",
+    "fuxa_name": "灰箱转化率Xhat",
+    "mqtt_topic": "fuxa/history/sm_xhat",
+    "csv_field": "sm_xhat",
+    "unified_tag": "SM.XHat",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_6568bb62-4399ad42",
+    "fuxa_name": "软测置信度",
+    "mqtt_topic": "fuxa/history/sm_confidence",
+    "csv_field": "sm_confidence",
+    "unified_tag": "SM.Confidence",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_d0e83281-f40990c2",
+    "fuxa_name": "动力学Keff",
+    "mqtt_topic": "fuxa/history/sm_keff",
+    "csv_field": "sm_keff",
+    "unified_tag": "SM.Keff",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_e5382f89-06f29e31",
+    "fuxa_name": "温度残差",
+    "mqtt_topic": "fuxa/history/sm_residual_temp",
+    "csv_field": "sm_residual_temp",
+    "unified_tag": "SM.Residual.Temp",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_c63a4ff4-3c884577",
+    "fuxa_name": "停留时间Tau",
+    "mqtt_topic": "fuxa/history/sm_tau",
+    "csv_field": "sm_tau",
+    "unified_tag": "SM.Tau",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_1c88ccc1-6a4a1218",
+    "fuxa_name": "总迟滞ThetaDead",
+    "mqtt_topic": "fuxa/history/sm_theta_dead",
+    "csv_field": "sm_theta_dead",
+    "unified_tag": "SM.ThetaDead",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_16eae932-1dc5435b",
+    "fuxa_name": "1113天然气调节阀1反馈",
+    "mqtt_topic": "fuxa/history/1113_valve1",
+    "csv_field": "",
+    "unified_tag": "",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_599f31ae-df0e432e",
+    "fuxa_name": "1113天然气调节阀2反馈",
+    "mqtt_topic": "fuxa/history/1113_valve2",
+    "csv_field": "",
+    "unified_tag": "",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_79057f2a-40ca45db",
+    "fuxa_name": "1113燃气压力反馈",
+    "mqtt_topic": "fuxa/history/1113_gas_press",
+    "csv_field": "",
+    "unified_tag": "",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_910bc40c-fb994303",
+    "fuxa_name": "1113风机电流反馈",
+    "mqtt_topic": "fuxa/history/1113_fan_current",
+    "csv_field": "",
+    "unified_tag": "",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_39f35765-260d4014",
+    "fuxa_name": "1113燃气流量反馈",
+    "mqtt_topic": "fuxa/history/1113_gas_flow",
+    "csv_field": "",
+    "unified_tag": "",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_5ddf4a82-b87a4cf2",
+    "fuxa_name": "1113风机频率反馈",
+    "mqtt_topic": "fuxa/history/1113_fan_freq",
+    "csv_field": "",
+    "unified_tag": "",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_408cecb8-ce8c4771",
+    "fuxa_name": "1203天然气调节阀反馈",
+    "mqtt_topic": "fuxa/history/1203_valve",
+    "csv_field": "",
+    "unified_tag": "",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  },
+  {
+    "fuxa_tag_id": "t_1e3b3f67-e9524f6c",
+    "fuxa_name": "1203风机电流反馈",
+    "mqtt_topic": "fuxa/history/1203_fan_current",
+    "csv_field": "",
+    "unified_tag": "",
+    "direction": "Node-RED -> MQTT -> FUXA"
+  }
+]
